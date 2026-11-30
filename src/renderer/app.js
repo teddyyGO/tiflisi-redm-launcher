@@ -15,7 +15,7 @@ Object.assign(i18nTranslations.en, {
   "tools.restart": "Restart RedM", "tools.restartDesc": "Close stuck RedM processes and open it again.", "tools.restartBtn": "Restart",
   "tools.cache": "Clear server cache", "tools.cacheDesc": "Fixes most loading and texture issues. Re-downloads server files.", "tools.clear": "Clear cache",
   "tools.kill": "Force close RedM", "tools.killDesc": "Ends every RedM process (frozen game, stuck in background).", "tools.close": "Force close",
-  "tools.folders": "Logs and crashes", "tools.foldersDesc": "Open the folders to send to staff.", "tools.logs": "Logs", "tools.crashes": "Crashes",
+  "tools.folders": "Folders", "tools.foldersDesc": "RedM, its settings file, and the logs and crashes to send to staff.", "tools.redm": "RedM", "tools.settingsFile": "Settings", "tools.logs": "Logs", "tools.crashes": "Crashes",
   "tools.running": "Close RedM first.", "tools.done": "Done.", "tools.notInstalled": "RedM is not installed.",
   "featured.none": "No featured server set",
   "featured.noneDesc": "Server owners: put your cfx.re code or ip:port in brand.cfxCode in config.json.",
@@ -173,7 +173,7 @@ Object.assign(i18nTranslations.ka, {
   "tools.restart": "RedM-ის გადატვირთვა", "tools.restartDesc": "დახურავს გაჭედილ RedM-ს და ხელახლა გახსნის.", "tools.restartBtn": "გადატვირთვა",
   "tools.cache": "სერვერის ქეშის გასუფთავება", "tools.cacheDesc": "აგვარებს ჩატვირთვისა და ტექსტურების პრობლემების უმეტესობას. სერვერის ფაილები თავიდან ჩამოიტვირთება.", "tools.clear": "გასუფთავება",
   "tools.kill": "RedM-ის იძულებით დახურვა", "tools.killDesc": "აჩერებს RedM-ის ყველა პროცესს (გაჭედილი თამაში, ფონში დარჩენილი).", "tools.close": "დახურვა",
-  "tools.folders": "ლოგები და კრაშები", "tools.foldersDesc": "გახსენით საქაღალდეები, რომ ადმინისტრაციას გაუგზავნოთ.", "tools.logs": "ლოგები", "tools.crashes": "კრაშები",
+  "tools.folders": "საქაღალდეები", "tools.foldersDesc": "RedM, მისი პარამეტრების ფაილი, ლოგები და კრაშები ადმინისტრაციისთვის გასაგზავნად.", "tools.redm": "RedM", "tools.settingsFile": "პარამეტრები", "tools.logs": "ლოგები", "tools.crashes": "კრაშები",
   "tools.running": "ჯერ დახურეთ RedM.", "tools.done": "შესრულდა.", "tools.notInstalled": "RedM არ არის დაინსტალირებული.",
   "featured.none": "მთავარი სერვერი არ არის მითითებული",
   "featured.noneDesc": "სერვერის მფლობელებო: ჩაწერეთ თქვენი cfx.re კოდი ან ip:port config.json-ის brand.cfxCode-ში.",
@@ -1185,6 +1185,8 @@ function initTools() {
     refreshTools()
   })
   var folder = async function (which) { if ((await window.launcher.openFolder(which)) === "missing") say(t("tools.noFolder")) }
+  document.getElementById("redm-btn").onclick = function () { folder("redm") }
+  document.getElementById("settings-btn").onclick = function () { folder("settings") }
   document.getElementById("logs-btn").onclick = function () { folder("logs") }
   document.getElementById("crashes-btn").onclick = function () { folder("crashes") }
   initCleanup(fail)
