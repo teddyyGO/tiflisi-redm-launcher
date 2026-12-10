@@ -162,7 +162,8 @@ Object.assign(i18nTranslations.en, {
   "ready.openFolder": "Open folder",
   "about.build": "Built by GitHub Actions from commit {c}.",
   "about.local": "Built on this PC, not by GitHub Actions.",
-  "about.buildLog": "Build log"
+  "about.buildLog": "Build log",
+  "section.gold": "Gold Members"
 });
 
 Object.assign(i18nTranslations.ka, {
@@ -322,7 +323,8 @@ Object.assign(i18nTranslations.ka, {
   "ready.openFolder": "საქაღალდის გახსნა",
   "about.build": "აწყობილია GitHub Actions-ით, commit {c}.",
   "about.local": "აწყობილია ამ კომპიუტერზე და არა GitHub Actions-ით.",
-  "about.buildLog": "აწყობის ლოგი"
+  "about.buildLog": "აწყობის ლოგი",
+  "section.gold": "Gold წევრები"
 });
 
 function detectLanguage() {
@@ -624,6 +626,7 @@ function renderContent() {
   renderRules()
   renderGalleryPage()
   renderStaff()
+  renderGold()
   // Hide pages that have nothing to show.
   var l = launcherData.launcher || {}
   var hasNews = (launcherData.news || []).length > 0
@@ -1089,6 +1092,33 @@ function simpleMarkdown(text) {
     .replace(/(<li>[\s\S]*?<\/li>)/g, '<ul>$1</ul>')
     .replace(/<\/ul>\s*<ul>/g, '')
     .replace(/\n\n/g, '<br><br>')
+}
+
+// Gold Member role holders (Discord, via the panel API), as one line on Home.
+function renderGold() {
+  var row = document.getElementById("gold-row")
+  var list = document.getElementById("gold-list")
+  if (!config.apiUrl) return
+  fetch(config.apiUrl + "/" + config.slug + "/gold", { signal: AbortSignal.timeout(10000) })
+    .then(function (res) { return res.json() })
+    .then(function (data) {
+      var html = (data.members || []).map(function (m) {
+        return '<span class="gold-chip"><img src="' + esc(m.avatar_url) + '" alt="">' + esc(m.username) + '</span>'
+      }).join("")
+      if (html === list.dataset.html) return // unchanged: don't restart the ticker every minute
+      list.innerHTML = html
+      row.hidden = !html
+      var room = list.parentNode.clientWidth
+      if (room) list.dataset.html = html // 0 while another page is open: measure again next round
+      // More than fit: a second, hidden-from-readers copy makes the -50% roll loop seamlessly.
+      var roll = !!room && list.scrollWidth > room
+      row.classList.toggle("marquee", roll)
+      if (roll) {
+        list.innerHTML = html + html.replace(/<span class="gold-chip">/g, '<span class="gold-chip" aria-hidden="true">')
+        list.style.animationDuration = Math.round(list.scrollWidth / 2 / 40) + "s" // ~40px a second
+      }
+    })
+    .catch(function () {}) // an API without /gold, or offline: leave the row as it is
 }
 
 function renderStaff() {
