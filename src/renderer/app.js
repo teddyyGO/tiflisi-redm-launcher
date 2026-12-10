@@ -1098,8 +1098,10 @@ function simpleMarkdown(text) {
 function renderGold() {
   var row = document.getElementById("gold-row")
   var list = document.getElementById("gold-list")
-  if (!config.apiUrl) return
-  fetch(config.apiUrl + "/" + config.slug + "/gold", { signal: AbortSignal.timeout(10000) })
+  // goldUrl: the list's own address (release builds fill it in); else the panel API's /gold.
+  var url = config.goldUrl || (config.apiUrl && config.apiUrl + "/" + config.slug + "/gold")
+  if (!url) return
+  fetch(url, { signal: AbortSignal.timeout(10000) })
     .then(function (res) { return res.json() })
     .then(function (data) {
       var html = (data.members || []).map(function (m) {
