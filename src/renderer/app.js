@@ -15,7 +15,7 @@ Object.assign(i18nTranslations.en, {
   "tools.restart": "Restart RedM", "tools.restartDesc": "Close stuck RedM processes and open it again.", "tools.restartBtn": "Restart",
   "tools.cache": "Clear server cache", "tools.cacheDesc": "Fixes most loading and texture issues. Re-downloads server files.", "tools.clear": "Clear cache",
   "tools.kill": "Force close RedM", "tools.killDesc": "Ends every RedM process (frozen game, stuck in background).", "tools.close": "Force close",
-  "tools.folders": "Logs and crashes", "tools.foldersDesc": "Open the folders to send to staff.", "tools.logs": "Logs", "tools.crashes": "Crashes",
+  "tools.folders": "Folders", "tools.foldersDesc": "RedM, its settings file, and the logs and crashes to send to staff.", "tools.redm": "RedM", "tools.settingsFile": "Settings", "tools.logs": "Logs", "tools.crashes": "Crashes",
   "tools.running": "Close RedM first.", "tools.done": "Done.", "tools.notInstalled": "RedM is not installed.",
   "featured.none": "No featured server set",
   "featured.noneDesc": "Server owners: put your cfx.re code or ip:port in brand.cfxCode in config.json.",
@@ -162,7 +162,8 @@ Object.assign(i18nTranslations.en, {
   "ready.openFolder": "Open folder",
   "about.build": "Built by GitHub Actions from commit {c}.",
   "about.local": "Built on this PC, not by GitHub Actions.",
-  "about.buildLog": "Build log"
+  "about.buildLog": "Build log",
+  "section.gold": "Gold Members"
 });
 
 Object.assign(i18nTranslations.ka, {
@@ -173,7 +174,7 @@ Object.assign(i18nTranslations.ka, {
   "tools.restart": "RedM-ის გადატვირთვა", "tools.restartDesc": "დახურავს გაჭედილ RedM-ს და ხელახლა გახსნის.", "tools.restartBtn": "გადატვირთვა",
   "tools.cache": "სერვერის ქეშის გასუფთავება", "tools.cacheDesc": "აგვარებს ჩატვირთვისა და ტექსტურების პრობლემების უმეტესობას. სერვერის ფაილები თავიდან ჩამოიტვირთება.", "tools.clear": "გასუფთავება",
   "tools.kill": "RedM-ის იძულებით დახურვა", "tools.killDesc": "აჩერებს RedM-ის ყველა პროცესს (გაჭედილი თამაში, ფონში დარჩენილი).", "tools.close": "დახურვა",
-  "tools.folders": "ლოგები და კრაშები", "tools.foldersDesc": "გახსენით საქაღალდეები, რომ ადმინისტრაციას გაუგზავნოთ.", "tools.logs": "ლოგები", "tools.crashes": "კრაშები",
+  "tools.folders": "საქაღალდეები", "tools.foldersDesc": "RedM, მისი პარამეტრების ფაილი, ლოგები და კრაშები ადმინისტრაციისთვის გასაგზავნად.", "tools.redm": "RedM", "tools.settingsFile": "პარამეტრები", "tools.logs": "ლოგები", "tools.crashes": "კრაშები",
   "tools.running": "ჯერ დახურეთ RedM.", "tools.done": "შესრულდა.", "tools.notInstalled": "RedM არ არის დაინსტალირებული.",
   "featured.none": "მთავარი სერვერი არ არის მითითებული",
   "featured.noneDesc": "სერვერის მფლობელებო: ჩაწერეთ თქვენი cfx.re კოდი ან ip:port config.json-ის brand.cfxCode-ში.",
@@ -322,7 +323,8 @@ Object.assign(i18nTranslations.ka, {
   "ready.openFolder": "საქაღალდის გახსნა",
   "about.build": "აწყობილია GitHub Actions-ით, commit {c}.",
   "about.local": "აწყობილია ამ კომპიუტერზე და არა GitHub Actions-ით.",
-  "about.buildLog": "აწყობის ლოგი"
+  "about.buildLog": "აწყობის ლოგი",
+  "section.gold": "Gold წევრები"
 });
 
 function detectLanguage() {
@@ -624,6 +626,7 @@ function renderContent() {
   renderRules()
   renderGalleryPage()
   renderStaff()
+  renderGold()
   // Hide pages that have nothing to show.
   var l = launcherData.launcher || {}
   var hasNews = (launcherData.news || []).length > 0
@@ -1091,6 +1094,35 @@ function simpleMarkdown(text) {
     .replace(/\n\n/g, '<br><br>')
 }
 
+// Gold Member role holders (Discord, via the panel API), as one line on Home.
+function renderGold() {
+  var row = document.getElementById("gold-row")
+  var list = document.getElementById("gold-list")
+  // goldUrl: the list's own address (release builds fill it in); else the panel API's /gold.
+  var url = config.goldUrl || (config.apiUrl && config.apiUrl + "/" + config.slug + "/gold")
+  if (!url) return
+  fetch(url, { signal: AbortSignal.timeout(10000) })
+    .then(function (res) { return res.json() })
+    .then(function (data) {
+      var html = (data.members || []).map(function (m) {
+        return '<span class="gold-chip"><img src="' + esc(m.avatar_url) + '" alt="">' + esc(m.username) + '</span>'
+      }).join("")
+      if (html === list.dataset.html) return // unchanged: don't restart the ticker every minute
+      list.innerHTML = html
+      row.hidden = !html
+      var room = list.parentNode.clientWidth
+      if (room) list.dataset.html = html // 0 while another page is open: measure again next round
+      // More than fit: a second, hidden-from-readers copy makes the -50% roll loop seamlessly.
+      var roll = !!room && list.scrollWidth > room
+      row.classList.toggle("marquee", roll)
+      if (roll) {
+        list.innerHTML = html + html.replace(/<span class="gold-chip">/g, '<span class="gold-chip" aria-hidden="true">')
+        list.style.animationDuration = Math.round(list.scrollWidth / 2 / 40) + "s" // ~40px a second
+      }
+    })
+    .catch(function () {}) // an API without /gold, or offline: leave the row as it is
+}
+
 function renderStaff() {
   var container = document.getElementById("staff-grid")
   if (!container || !config.apiUrl) return
@@ -1185,6 +1217,8 @@ function initTools() {
     refreshTools()
   })
   var folder = async function (which) { if ((await window.launcher.openFolder(which)) === "missing") say(t("tools.noFolder")) }
+  document.getElementById("redm-btn").onclick = function () { folder("redm") }
+  document.getElementById("settings-btn").onclick = function () { folder("settings") }
   document.getElementById("logs-btn").onclick = function () { folder("logs") }
   document.getElementById("crashes-btn").onclick = function () { folder("crashes") }
   initCleanup(fail)

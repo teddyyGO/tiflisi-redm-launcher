@@ -56,6 +56,7 @@ Out of the box this is the [Tiflisi 1898](https://cfx.re/join/dg346jd) launcher:
 | `mods` | Visual mods you allow: `[{ "id": "my-mod-1.0", "name": "My Mod 1.0", "files": { "common/data/visualsettings.dat": "<sha256>" } }]`, with paths inside RedM's `citizen` folder. A player's RedM counts as that mod only when it holds exactly these files, unchanged. |
 | `news`, `changelogs`, `rules` | Static content when you don't run an API |
 | `apiUrl`, `slug` | Optional panel API (`GET {apiUrl}/{slug}`, `/gallery`, `/staff`) |
+| `goldUrl` | Optional: an https address returning `{ "members": [{ "username", "avatar_url" }] }`, shown as Gold Members on Home. Without it, `{apiUrl}/{slug}/gold` when an API is set. |
 | `defaultLanguage` | e.g. `en`, `ka`, `de` |
 | `discordClientId` | Discord application id for Rich Presence |
 | `usageStats` | `false` turns the anonymous usage heartbeat off for everyone |

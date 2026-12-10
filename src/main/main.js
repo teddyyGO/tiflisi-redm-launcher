@@ -587,6 +587,7 @@ ipcMain.handle("restart-redm", async () => {
 ipcMain.handle("open-folder", (_, which) => {
   const dirs = { logs: "logs", crashes: "crashes", redm: "" }
   if (which === "game") return gameDir() && fs.existsSync(gameDir()) ? shell.openPath(gameDir()) : "missing"
+  if (which === "settings") return fs.existsSync(systemXml()) ? shell.showItemInFolder(systemXml()) : "missing"
   if (!(which in dirs)) return
   const dir = path.join(redmDir, dirs[which])
   if (!fs.existsSync(dir)) return "missing"

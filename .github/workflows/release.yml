@@ -32,6 +32,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Home's Gold Members list: its address is the repo variable LAUNCHER_GOLD_URL (Settings > Secrets and
+      # variables > Actions > Variables), written into config.json here so it is not in the code. Unset: no row.
+      - name: Gold Members address
+        if: vars.LAUNCHER_GOLD_URL != ''
+        shell: bash
+        run: node -e "const fs=require('fs'),c=JSON.parse(fs.readFileSync('config.json','utf8'));c.goldUrl=process.env.GOLD_URL;fs.writeFileSync('config.json',JSON.stringify(c,null,2))"
+        env:
+          GOLD_URL: ${{ vars.LAUNCHER_GOLD_URL }}
       - run: npm test
       # Settings > About names the commit and links this run, so players can see the installer came from
       # this public workflow. Local builds have no such file and say so.

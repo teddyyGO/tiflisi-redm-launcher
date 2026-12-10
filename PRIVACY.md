@@ -10,6 +10,7 @@ Tiflisi Launcher is a free, open-source launcher for RedM. This page lists every
 | The launcher is open | The featured server's own address | Requests for its public status (players, ping) |
 | The server's picture is shown | Wherever the server's owner hosts it | A normal image request |
 | At start, every 10 minutes and when the window comes back | GitHub (`github.com`) | A check for a new version, and the download if there is one |
+| Every minute while the launcher is open, if the server's owner set it up | The server owner's panel | A normal request for the Gold Members list shown on Home |
 | You press Join | The server you join, if it runs the `launcher_check` resource | The launcher version, and which visual mod is in RedM's data folders: none, one the server allows, or unknown files (no file names, no file contents). Server staff use it to see who joined with the launcher, for example for a one-time reward, and to tell allowed visual mods from cheat packs |
 | Every minute while the launcher is open, if "Share anonymous launcher stats" is on | The featured server (Tiflisi 1898) | A random install number, the launcher version, its language, and whether RedM is running |
 
@@ -39,7 +40,7 @@ The services above have their own privacy policies: Cfx.re (part of Rockstar Gam
 
 Open an issue: <https://github.com/teddyyGO/tiflisi-redm-launcher/issues>
 
-Last changed: 20 November 2026.
+Last changed: 10 December 2026.
 
 ---
 
@@ -53,6 +54,7 @@ Tiflisi Launcher უფასო, ღია კოდის ლაუნჩე�
 - **სერვერის სტატუსი:** Tiflisi 1898 სერვერის საკუთარ მისამართზე (მოთამაშეები, პინგი).
 - **სერვერის სურათები:** იქიდან, სადაც სერვერის მფლობელი ინახავს მათ.
 - **განახლებები:** GitHub-ზე (`github.com`) ახალი ვერსიის შემოწმება და ჩამოტვირთვა.
+- **Gold წევრები:** სანამ ლაუნჩერი ღიაა, ყოველ წუთში მთავარ გვერდზე ნაჩვენები სია სერვერის მფლობელის პანელიდან (თუ ის დაყენებულია), ჩვეულებრივი მოთხოვნით.
 - **შესვლისას:** სერვერს, რომელზეც შედიხართ (თუ მასზე `launcher_check` მუშაობს), ეგზავნება ლაუნჩერის ვერსია და ის, თუ რა ვიზუალური მოდია RedM-ის მონაცემთა საქაღალდეებში: არცერთი, სერვერის მიერ დაშვებული თუ უცნობი ფაილები (ფაილების სახელები და შიგთავსი არ იგზავნება). სერვერის ადმინისტრაცია ხედავს, ვინ შევიდა ლაუნჩერით, მაგალითად ერთჯერადი ბონუსისთვის.
 - **ანონიმური სტატისტიკა** (თუ ჩართულია): სანამ ლაუნჩერი ღიაა, ყოველ წუთში რჩეულ სერვერს (Tiflisi 1898) ეგზავნება შემთხვევითი ინსტალაციის ნომერი, ლაუნჩერის ვერსია, მისი ენა და ჩართულია თუ არა RedM.
 
