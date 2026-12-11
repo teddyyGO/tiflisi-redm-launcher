@@ -1094,7 +1094,7 @@ function simpleMarkdown(text) {
     .replace(/\n\n/g, '<br><br>')
 }
 
-// Gold Member role holders (Discord, via the panel API), as one line on Home.
+// Gold Member role holders (Discord, via the panel API), in a card on Home.
 function renderGold() {
   var row = document.getElementById("gold-row")
   var list = document.getElementById("gold-list")
@@ -1104,20 +1104,22 @@ function renderGold() {
   fetch(url, { signal: AbortSignal.timeout(10000) })
     .then(function (res) { return res.json() })
     .then(function (data) {
-      var html = (data.members || []).map(function (m) {
-        return '<span class="gold-chip"><img src="' + esc(m.avatar_url) + '" alt="">' + esc(m.username) + '</span>'
+      var members = data.members || []
+      var html = members.map(function (m) {
+        return '<div class="gold-chip"><img src="' + esc(m.avatar_url) + '" alt=""><span class="gold-name">' + esc(m.username) + '</span></div>'
       }).join("")
       if (html === list.dataset.html) return // unchanged: don't restart the ticker every minute
       list.innerHTML = html
+      document.getElementById("gold-count").textContent = members.length
       row.hidden = !html
-      var room = list.parentNode.clientWidth
+      var room = list.parentNode.clientHeight
       if (room) list.dataset.html = html // 0 while another page is open: measure again next round
       // More than fit: a second, hidden-from-readers copy makes the -50% roll loop seamlessly.
-      var roll = !!room && list.scrollWidth > room
+      var roll = !!room && list.scrollHeight > room
       row.classList.toggle("marquee", roll)
       if (roll) {
-        list.innerHTML = html + html.replace(/<span class="gold-chip">/g, '<span class="gold-chip" aria-hidden="true">')
-        list.style.animationDuration = Math.round(list.scrollWidth / 2 / 40) + "s" // ~40px a second
+        list.innerHTML = html + html.replace(/<div class="gold-chip">/g, '<div class="gold-chip" aria-hidden="true">')
+        list.style.animationDuration = Math.round(list.scrollHeight / 2 / 22) + "s" // ~22px a second
       }
     })
     .catch(function () {}) // an API without /gold, or offline: leave the row as it is
