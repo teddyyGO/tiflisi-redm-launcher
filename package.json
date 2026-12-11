@@ -52,14 +52,14 @@
     ]
   },
   "dependencies": {
-    "@fontsource-variable/big-shoulders-display": "^5.3.0",
-    "@fontsource-variable/hanken-grotesk": "^5.3.0",
-    "@fontsource-variable/noto-sans-georgian": "^5.3.0",
+    "@fontsource-variable/big-shoulders-display": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/noto-sans-georgian": "^5.3.2",
     "@phosphor-icons/web": "^2.1.2",
     "electron-updater": "^6.8.11"
   },
   "devDependencies": {
-    "electron": "^45.4.1",
+    "electron": "^45.6.1",
     "electron-builder": "^26.18.0",
     "fengari": "^0.1.4"
   },
