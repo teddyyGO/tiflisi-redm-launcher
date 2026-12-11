@@ -243,20 +243,34 @@ body[data-view="home"] .titlebar-name { opacity: 0; }
 .welcome-done i { color: var(--online); font-size: 16px; }
 .welcome-done li.todo i { color: #f2c14e; }
 /* The card sits bottom right: keep the news/devlog tiles out from under it. */
-#content-home:has(.welcome:not([hidden])) :is(.home-columns, .gold-row) { margin-right: 354px; }
-@media (max-width: 1100px) { #content-home:has(.welcome:not([hidden])) :is(.home-columns, .gold-row) { margin-right: 314px; } }
+#content-home:has(.welcome:not([hidden])) .home-columns { margin-right: 354px; }
+@media (max-width: 1100px) { #content-home:has(.welcome:not([hidden])) .home-columns { margin-right: 314px; } }
 
-/* Gold Members on Home: one line, rolling past like a ticker when they don't all fit. */
-.gold-row { display: flex; align-items: center; gap: 16px; padding: 10px 18px; margin-bottom: 14px; }
-.gold-row .tile-heading { flex: none; margin: 0; color: #e8c15a; }
-.gold-window { flex: 1; min-width: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
-.gold-list { display: flex; width: max-content; }
-.gold-chip { display: inline-flex; align-items: center; gap: 8px; margin-right: 20px; white-space: nowrap; font-size: 13px; color: var(--text-2); }
-.gold-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px #e8c15a; }
-.gold-row.marquee .gold-list { animation: gold-roll linear infinite; }
-.gold-row.marquee:hover .gold-list { animation-play-state: paused; }
-@keyframes gold-roll { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .gold-window { overflow-x: auto; } }
+/* Gold Members: a gold-framed card in Home's bottom right corner, the welcome card's spot (it steps aside
+   while that one shows). Rolls upward like a ticker when there are more than fit. */
+.gold-card {
+  position: absolute; right: 0; bottom: 26px; z-index: 10; width: 260px; overflow: hidden;
+  padding: 12px 16px 8px; border-radius: 14px; border: 1px solid rgba(232, 193, 90, 0.45);
+  background: var(--glass-strong); backdrop-filter: blur(22px);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.75), 0 0 32px -14px rgba(232, 182, 74, 0.35);
+  animation: rise 0.6s var(--ease);
+}
+#content-home:has(.welcome:not([hidden])) .gold-card { display: none; }
+#content-home:has(.gold-card:not([hidden])) .home-columns { margin-right: 274px; }
+.gold-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; color: #e8c15a; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.gold-crown { font-size: 14px; }
+.gold-title { font: inherit; }
+.gold-count { margin-left: auto; color: var(--text-3); font-weight: 600; letter-spacing: 0; }
+.gold-window { max-height: 230px; overflow: hidden; }
+.gold-card.marquee .gold-window { mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent); }
+.gold-list { display: flex; flex-direction: column; }
+.gold-chip { display: flex; align-items: center; gap: 12px; padding: 6px 0; min-width: 0; }
+.gold-chip img { flex: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: #2a2014; box-shadow: 0 0 0 2px #e3b04b, 0 0 12px rgba(227, 176, 75, 0.35); }
+.gold-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; color: var(--text); }
+.gold-card.marquee .gold-list { animation: gold-roll linear infinite; }
+.gold-card.marquee:hover .gold-list { animation-play-state: paused; }
+@keyframes gold-roll { to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .gold-window { overflow-y: auto; } }
 .welcome-label { display: block; font-weight: 650; font-size: 13.5px; }
 .welcome-hint { margin: 2px 0 8px; color: var(--text-3); font-size: 12.5px; }
 .name-ctl { display: flex; gap: 8px; align-items: center; }
