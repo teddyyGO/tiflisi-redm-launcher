@@ -51,6 +51,7 @@ Out of the box this is the [Tiflisi 1898](https://cfx.re/join/dg346jd) launcher:
 |---|---|
 | `brand.name`, `brand.logo`, `brand.background`, `brand.*Color`, `brand.welcomeMessage` | Look and feel |
 | `brand.cfxCode` | Your server (`abc123` or `ip:port`). The launcher joins only this one. |
+| `brand.endpoint` | Optional `ip:port` of that server. Join connects there directly, and it is used when Cfx can't resolve the code. |
 | `branches` | Extra branch buttons in Tools: `[{ "label": "128", "channel": "specific/feature/..." }]` |
 | `recommendedBranch` | The game version your server needs. Players on another one get a "Switch" fix and a prompt before joining. Leave empty if any version works. |
 | `mods` | Visual mods you allow: `[{ "id": "my-mod-1.0", "name": "My Mod 1.0", "files": { "common/data/visualsettings.dat": "<sha256>" } }]`, with paths inside RedM's `citizen` folder. A player's RedM counts as that mod only when it holds exactly these files, unchanged. |

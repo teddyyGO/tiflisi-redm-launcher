@@ -181,7 +181,12 @@ function rememberEndpoint(code, ep) {
   try { fs.writeFileSync(endpointsFile, JSON.stringify(endpoints)) } catch (e) {}
 }
 const codeOf = (addr) => (addr.match(/^cfx\.re\/join\/([a-z0-9]+)$/i) || [])[1]
-const knownEndpoint = (addr) => (IP_PORT.test(addr) ? addr : endpoints[codeOf(addr)] || null)
+// brand.endpoint: the featured server's own ip:port, for when Cfx can't resolve its code (e.g. "Invalid server").
+const pinned = (code) => {
+  const ep = config.brand && config.brand.endpoint
+  return code && IP_PORT.test(ep || "") && code === codeOf(normalise(config.brand.cfxCode)) ? ep : null
+}
+const knownEndpoint = (addr) => (IP_PORT.test(addr) ? addr : pinned(codeOf(addr)) || endpoints[codeOf(addr)] || null)
 
 ipcMain.handle("server-status", async (_, address) => {
   const addr = normalise(address)
@@ -197,7 +202,7 @@ ipcMain.handle("server-status", async (_, address) => {
 
   const ep = c?.connectEndPoints?.[0]
   if (!direct && IP_PORT.test(ep || "")) direct = ep
-  if (!direct && code) direct = endpoints[code] || null
+  if (!direct && code) direct = pinned(code) || endpoints[code] || null
   if (code && direct) rememberEndpoint(code, direct)
 
   const [dyn, info, players] = direct
@@ -284,7 +289,8 @@ ipcMain.handle("join-server", async (_, opts) => {
   }
   // Start RedM.exe with the connect link directly: works even when the redm:// link registration
   // is broken (then joining from websites fails, but the launcher still joins).
-  const url = "redm://connect/" + addr
+  // By ip:port when known, same as typing "connect ip:port" in F8: doesn't depend on Cfx resolving the code.
+  const url = "redm://connect/" + (IP_PORT.test(endpoint || "") ? endpoint : addr)
   try {
     if (!(await launch(exe, [url]))) await shell.openExternal(url)
     rpc.setActivity({ details: "Playing on " + (name || addr), startTimestamp: Date.now() })
