@@ -261,7 +261,8 @@ body[data-view="home"] .titlebar-name { opacity: 0; }
 .gold-crown { font-size: 14px; }
 .gold-title { font: inherit; }
 .gold-count { margin-left: auto; color: var(--text-3); font-weight: 600; letter-spacing: 0; }
-.gold-window { max-height: 230px; overflow: hidden; }
+/* Room around the avatars' ring and glow, which overflow: hidden would cut; the negative margin keeps them in line. */
+.gold-window { max-height: 230px; overflow: hidden; padding: 0 8px; margin: 0 -8px; }
 .gold-card.marquee .gold-window { mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent); }
 .gold-list { display: flex; flex-direction: column; }
 .gold-chip { display: flex; align-items: center; gap: 12px; padding: 6px 0; min-width: 0; }
