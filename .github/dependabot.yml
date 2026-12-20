@@ -13,3 +13,18 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # The same for the tiflisi branch: its releases are what Tiflisi 1898 players run (Electron security fixes).
+  # Dependabot only reads this file from main, so the tiflisi branch's entries live here too.
+  - package-ecosystem: npm
+    directory: /
+    target-branch: tiflisi
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: tiflisi
+    schedule:
+      interval: weekly

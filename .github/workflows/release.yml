@@ -1,8 +1,10 @@
 # Push a version tag together with main (git tag v1.1.0 && git push origin main v1.1.0) and this builds the Windows installer
-# and publishes it as a GitHub release. Installed launchers see it within 30 minutes and update with one click.
+# and publishes it as a GitHub release of your repository. Installed launchers see it within 30 minutes and update with one click.
 #
 # Every release reaches every player automatically, so:
 #  - only a tag on a commit that is already on main builds (a tag on a stray branch stops here);
+#  - it never runs in teddyyGO/tiflisi-redm-launcher itself: that repository's releases are the Tiflisi 1898
+#    launcher, built from its tiflisi branch, and its players must never update to this general version;
 #  - the job runs in the "release" environment: add yourself as a required reviewer
 #    (repo Settings > Environments > release) and each release waits for your click;
 #  - actions are pinned to commit hashes (Dependabot keeps them current).
@@ -17,6 +19,7 @@ permissions:
 
 jobs:
   release:
+    if: github.repository != 'teddyyGO/tiflisi-redm-launcher'
     runs-on: windows-latest
     environment: release
     steps:
@@ -32,14 +35,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Home's Gold Members list: its address is the repo variable LAUNCHER_GOLD_URL (Settings > Secrets and
-      # variables > Actions > Variables), written into config.json here so it is not in the code. Unset: no row.
-      - name: Gold Members address
-        if: vars.LAUNCHER_GOLD_URL != ''
-        shell: bash
-        run: node -e "const fs=require('fs'),c=JSON.parse(fs.readFileSync('config.json','utf8'));c.goldUrl=process.env.GOLD_URL;fs.writeFileSync('config.json',JSON.stringify(c,null,2))"
-        env:
-          GOLD_URL: ${{ vars.LAUNCHER_GOLD_URL }}
       - run: npm test
       # Settings > About names the commit and links this run, so players can see the installer came from
       # this public workflow. Local builds have no such file and say so.
@@ -48,8 +43,11 @@ jobs:
         run: printf '{"commit":"%s","run":"%s/%s/actions/runs/%s"}' "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > src/build-info.json
       # Build only. electron-builder's own publisher is not used: it created two releases for one tag and
       # split the files between them (1.1.9 lost its blockmap, 1.2.0 was published without its installer).
+      # Installed launchers look for updates in the repository that built them, so a fork never needs to edit package.json.
+      # bash, because PowerShell splits "-c.publish.owner" at the dots.
       - name: Build
-        run: npx electron-builder --win --publish never
+        shell: bash
+        run: npx electron-builder --win --publish never -c.publish.owner="${GITHUB_REPOSITORY%/*}" -c.publish.repo="${GITHUB_REPOSITORY#*/}"
         env:
           # Code signing (removes the SmartScreen "unknown publisher" warning): add these repo secrets.
           # Sign inside this step (electron-builder's sign hook), never afterwards: latest.yml holds the
@@ -60,13 +58,12 @@ jobs:
       # it, so no launcher can see a release whose installer, latest.yml or blockmap is missing.
       - name: Publish the release
         shell: bash
-        # The notes link the code signing and privacy policies (SignPath wants both on every release page).
         run: |
           cd dist
-          for f in Tiflisi-Launcher-Setup.exe Tiflisi-Launcher-Setup.exe.blockmap latest.yml; do
+          for f in Open-RedM-Launcher-Setup.exe Open-RedM-Launcher-Setup.exe.blockmap latest.yml; do
             test -s "$f" || { echo "::error::dist/$f is missing"; exit 1; }
           done
-          gh release create "$GITHUB_REF_NAME" Tiflisi-Launcher-Setup.exe Tiflisi-Launcher-Setup.exe.blockmap latest.yml \
-            --verify-tag --latest --title "${GITHUB_REF_NAME#v}" --notes-file ../.github/release-notes.md
+          gh release create "$GITHUB_REF_NAME" Open-RedM-Launcher-Setup.exe Open-RedM-Launcher-Setup.exe.blockmap latest.yml \
+            --verify-tag --latest --title "${GITHUB_REF_NAME#v}" --generate-notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

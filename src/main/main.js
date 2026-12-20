@@ -23,7 +23,7 @@ app.setAppUserModelId(APP_ID)
 let mainWindow = null
 
 const configPath = path.join(__dirname, "..", "..", "config.json")
-let config = { apiUrl: "", slug: "", brand: {} }
+let config = { brand: {} }
 try {
   config = JSON.parse(fs.readFileSync(configPath, "utf8"))
 } catch (e) {

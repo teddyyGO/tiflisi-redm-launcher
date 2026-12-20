@@ -1,8 +1,10 @@
-# Tiflisi Launcher
+# Open RedM Launcher
 
 A free, open-source launcher for one RedM server: yours. Players join in one click, and it fixes the usual player problems: wrong client branch, broken caches, broken join links.
 
-**Download: [launcher.tiflisi.cloud](https://launcher.tiflisi.cloud)** (Windows 10 / 11) · [Code signing policy](#code-signing-policy)
+Windows 10 / 11. You build your own copy with your server's name, logo and colors: see [Make it yours](#make-it-yours). · [Code signing policy](#code-signing-policy)
+
+The releases of this repository are the launcher of one server, [Tiflisi 1898](https://cfx.re/join/dg346jd), built from the [`tiflisi`](../../tree/tiflisi) branch. `main` is the general version for everyone.
 
 ![Home: the featured server over its own art](docs/screenshots/home.jpg)
 
@@ -15,12 +17,12 @@ A free, open-source launcher for one RedM server: yours. Players join in one cli
 | ![Settings: language, updates, usage stats, about](docs/screenshots/settings.jpg) | ![Home in Georgian](docs/screenshots/home-georgian.jpg) |
 | **Settings**: one-click updates, privacy switch, source code link. | **English and Georgian** cover every screen. 29 more languages are started; see [Translations](#translations). |
 
-Shown with the [Tiflisi 1898](https://cfx.re/join/dg346jd) branding. Every name, color, logo and background comes from `config.json`.
+Every name, color, logo and background comes from `config.json`.
 
 ## Features
 
 - **Featured server**: live status, players, your own ping, one-click join.
-- **Nothing to set up**: on first start the launcher opens in Georgian on the Tiflisi server, repairs broken `redm://` join links, and adds Start Menu and Desktop shortcuts. A small welcome card says what it did and asks for your name in game. It never accepts RedM's or Rockstar's terms for you: those stay your own choice.
+- **Nothing to set up**: on first start the launcher opens on your server, in your server's language, repairs broken `redm://` join links, and adds Start Menu and Desktop shortcuts. A small welcome card says what it did and asks for your name in game. It never accepts RedM's or Rockstar's terms for you: those stay your own choice.
 - **Name in game**: set your RedM player name right in the launcher (welcome card or Settings). It's written into RedM's own settings, so there's no need to open RedM first.
 - **Ready to play**: one line under Join says "Ready to play" or how many things need fixing (RedM installed, game found, join links working, right game version, free disk space). Every problem has a Fix button. It also gives hints that don't count as problems: an overlay or audio app that hooks into games is running (RivaTuner, Nahimic), or story-mode mod files sit in the RDR2 folder (ScriptHookRDR2, ReShade, `.asi` loaders), with a button that opens that folder.
 - **Fix my game**: one button that closes RedM, clears the server and RedM caches and applies the recommended settings, with a plain list of what it did.
@@ -39,13 +41,13 @@ Shown with the [Tiflisi 1898](https://cfx.re/join/dg346jd) branding. Every name,
 - **Launcher-join detection**: the `server-resource/launcher_check` resource tells you who joined through the launcher, and can require it.
 - **Visual mods check**: the Ready check also looks in RedM's data folders, where graphics packs go. A mod you approve in `config.json` shows as allowed. Anything else gets a Remove button, which moves the files to a backup folder (nothing is deleted). At join the launcher tells your server which of the three it found (none, an approved mod, unknown files), so your anticheat knows what to expect.
 - **Discord Rich Presence**: set `discordClientId` to show "Playing on <server>" (no extra dependency).
-- News, devlog and rules, either from `config.json` or from an optional panel API. Gallery and staff pages need the API.
+- News, devlog and rules, written in `config.json`.
 - English and Georgian on every screen, 29 more started (see [Translations](#translations)).
 - **Where this copy came from**: Settings > About names the commit and links the GitHub Actions run that built the installer. A local build says so instead.
 
 ## Make it yours
 
-Out of the box this is the [Tiflisi 1898](https://cfx.re/join/dg346jd) launcher: its logo, colors and server. To build one for your own server, replace `assets/icon.png` (512×512 PNG) and edit `config.json`:
+Replace `assets/icon.png` (512×512 PNG) and edit `config.json`:
 
 | Key | What it does |
 |---|---|
@@ -55,17 +57,17 @@ Out of the box this is the [Tiflisi 1898](https://cfx.re/join/dg346jd) launcher:
 | `branches` | Extra branch buttons in Tools: `[{ "label": "128", "channel": "specific/feature/..." }]` |
 | `recommendedBranch` | The game version your server needs. Players on another one get a "Switch" fix and a prompt before joining. Leave empty if any version works. |
 | `mods` | Visual mods you allow: `[{ "id": "my-mod-1.0", "name": "My Mod 1.0", "files": { "common/data/visualsettings.dat": "<sha256>" } }]`, with paths inside RedM's `citizen` folder. A player's RedM counts as that mod only when it holds exactly these files, unchanged. |
-| `news`, `changelogs`, `rules` | Static content when you don't run an API |
-| `apiUrl`, `slug` | Optional panel API (`GET {apiUrl}/{slug}`, `/gallery`, `/staff`) |
-| `goldUrl` | Optional: an https address returning `{ "members": [{ "username", "avatar_url" }] }`, shown as Gold Members on Home. Without it, `{apiUrl}/{slug}/gold` when an API is set. |
+| `news`, `changelogs`, `rules` | Pages in the launcher. A page with nothing in it is hidden. |
 | `defaultLanguage` | e.g. `en`, `ka`, `de` |
 | `discordClientId` | Discord application id for Rich Presence |
 | `usageStats` | `false` turns the anonymous usage heartbeat off for everyone |
 | `sourceUrl` | Link behind "Source code" in Settings (defaults to this repository) |
 
-`brand.backgrounds` is a list of images (`../../assets/...` paths or https URLs) that rotate behind Home. Leave it empty and the launcher uses your panel's gallery, then your server's Cfx banner. `brand.logo` and `brand.welcomeMessage` fall back to the icon and description you set on Cfx.
+`brand.backgrounds` is a list of images (`../../assets/...` paths or https URLs) that rotate behind Home. Leave it empty and the launcher uses your server's Cfx banner. `brand.logo` and `brand.welcomeMessage` fall back to the icon and description you set on Cfx.
 
 To keep your own server's settings out of git, put them in `config.local.json` (git-ignored). It is merged over `config.json` when you run the launcher locally. It is not included in builds.
+
+To release your own copy: fork this repository (or use it as a template), change `config.json` and `assets/icon.png`, then push a version tag (see [Updates](#updates)). The `Release` workflow builds the installer and publishes it in your repository, and installed launchers look for updates there.
 
 ## Run / build
 
@@ -122,7 +124,7 @@ git tag v1.1.0
 git push --tags
 ```
 
-The `Release` GitHub Action builds the installer, uploads it to a draft release, and publishes the release once every file is uploaded. If a player reports update trouble, ask for `%APPDATA%\open-redm-launcher\updater.log`. Point `build.publish` in `package.json` at your own repository if you fork this.
+The `Release` GitHub Action builds the installer, uploads it to a draft release, and publishes the release once every file is uploaded. If a player reports update trouble, ask for `%APPDATA%\open-redm-launcher\updater.log`. The workflow points updates at the repository it runs in. For a build on your own PC, set `build.publish` in `package.json` to your repository first.
 
 Unsigned builds show Windows SmartScreen's "unknown publisher" warning on first install. Add a code-signing certificate as the `CSC_LINK` and `CSC_KEY_PASSWORD` repository secrets to remove it.
 
@@ -142,10 +144,9 @@ set launcher_check_dashboard_password "a-long-unique-password"
 
 Full privacy policy (English and Georgian): [PRIVACY.md](PRIVACY.md).
 
-- The launcher never sends anything anywhere except: Cfx and your server (for its status), your panel API (if set), GitHub (update checks) and, if enabled, the anonymous heartbeat above.
+- The launcher never sends anything anywhere except: Cfx and your server (for its status), GitHub (update checks) and, if enabled, the anonymous heartbeat above.
 - The window is locked down: sandboxed renderer, no Node access, a strict Content-Security-Policy (only the launcher's own scripts run, so server names or news text can never execute code), no pop-ups, no navigating away.
 - Cleanup only empties known cache folders, keeps your sign-in session, and asks before deleting. Graphics switches use Windows' own per-app settings and can be turned off again.
-- `apiUrl` must be `https`.
 
 ## Launcher-join detection (server side)
 
@@ -162,17 +163,6 @@ set launcher_check_url  "https://your-site/download"
 - the server event `launcher_check:joined` (`src`, `version`, `mod`) fires when a launcher player joins
 - the state bag `Player(src).state.viaLauncher` holds the same answer
 - the console command `launcherstats` shows the counts
-
-### Reward launcher players (VORP)
-
-`server-resource/launcher_reward_vorp` pays a one-time money bonus, once per Rockstar license (not per character), when a launcher player's character loads, with an in-game message. `ensure` it after `launcher_check` and `vorp_core`:
-
-```
-set launcher_reward_money 10
-set launcher_reward_message "Thanks for playing with the launcher! +$%s"
-```
-
-Keep rewards modest: the join signal can be imitated by someone who reads this code.
 
 Limits: matching is by IP, so players behind the same NAT share a hello. It also only works when the server's real `ip:port` is public (not hidden behind a Cfx proxy).
 

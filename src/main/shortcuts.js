@@ -27,7 +27,7 @@ function isOurs(shell, lnk, installDir) {
 
 function ensure(o) {
   const { shell, appId, startMenuDir, desktopDir, pinnedDir, oldNames, stateFile } = o
-  // Full spelling of our own exe, so the shortcut is named "Tiflisi Launcher", never "TIFLIS~1".
+  // Full spelling of our own exe, so the shortcut is named "Open RedM Launcher", never "OPENRE~1".
   let exe = o.exe
   try { exe = fs.realpathSync.native(o.exe) } catch (e) {}
   const name = o.name || path.basename(exe, ".exe")

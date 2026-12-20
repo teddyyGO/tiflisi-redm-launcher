@@ -30,9 +30,7 @@
       <button class="nav-item active" data-nav="home" data-act="nav" data-arg="home"><i class="ph ph-house"></i><span data-i18n="nav.home">Home</span></button>
       <button class="nav-item" data-nav="news" data-act="nav" data-arg="news"><i class="ph ph-newspaper"></i><span data-i18n="nav.news">News</span></button>
       <button class="nav-item" data-nav="changelog" data-act="nav" data-arg="changelog"><i class="ph ph-scroll"></i><span data-i18n="nav.changelog">Devlog</span></button>
-      <button class="nav-item" data-nav="gallery" data-act="nav" data-arg="gallery"><i class="ph ph-images"></i><span data-i18n="nav.gallery">Gallery</span></button>
       <button class="nav-item" data-nav="rules" data-act="nav" data-arg="rules"><i class="ph ph-book-open-text"></i><span data-i18n="nav.rules">Rules</span></button>
-      <button class="nav-item" data-nav="staff" data-act="nav" data-arg="staff"><i class="ph ph-users-three"></i><span data-i18n="nav.staff">Staff</span></button>
       <button class="nav-item" data-nav="tools" data-act="nav" data-arg="tools"><i class="ph ph-wrench"></i><span data-i18n="nav.tools">Tools</span></button>
       <button class="nav-item" data-nav="settings" data-act="nav" data-arg="settings"><i class="ph ph-gear-six"></i><span data-i18n="nav.settings">Settings</span></button>
     </nav>
@@ -84,15 +82,6 @@
         <div class="name-ctl"><input id="welcome-name" class="name-input" maxlength="32" autocomplete="off" spellcheck="false"><button type="button" class="btn accent" data-act="name-save" data-arg="welcome-name" data-i18n="name.save">Save</button></div>
       </aside>
 
-      <aside class="gold-card" id="gold-row" hidden aria-labelledby="gold-title">
-        <div class="gold-head">
-          <i class="ph-fill ph-crown-simple gold-crown"></i>
-          <h2 class="gold-title" id="gold-title" data-i18n="section.gold">Gold Members</h2>
-          <span class="gold-count" id="gold-count"></span>
-        </div>
-        <div class="gold-window"><div class="gold-list" id="gold-list"></div></div>
-      </aside>
-
       <div class="home-columns">
         <div class="tile-row" id="news-list"></div>
         <div class="tile devlog-tile">
@@ -112,19 +101,9 @@
       <div class="sheet"><div id="changelog-list" class="entry-list"></div></div>
     </section>
 
-    <section class="content-area" id="content-gallery">
-      <header class="page-head"><h1 class="page-title" data-i18n="nav.gallery">Gallery</h1></header>
-      <div id="gallery-grid" class="gallery-grid"></div>
-    </section>
-
     <section class="content-area" id="content-rules">
       <header class="page-head"><h1 class="page-title" data-i18n="nav.rules">Rules</h1></header>
       <div class="sheet"><div id="rules-content" class="prose"></div></div>
-    </section>
-
-    <section class="content-area" id="content-staff">
-      <header class="page-head"><h1 class="page-title" data-i18n="nav.staff">Staff</h1></header>
-      <div id="staff-grid" class="staff-grid"></div>
     </section>
 
     <section class="content-area" id="content-tools">
@@ -244,21 +223,12 @@
         <div class="row"><div class="row-text"><p class="row-label" data-i18n="upd.title">Updates</p><p class="row-desc" id="upd-desc"></p></div><button type="button" class="btn glass" id="upd-btn"></button></div>
         <div class="row" id="row-stats" hidden><div class="row-text"><p class="row-label" data-i18n="usage.title">Share anonymous launcher stats</p><p class="row-desc" id="usage-desc"></p></div><label class="toggle"><input type="checkbox" id="toggle-usage"><span class="toggle-track"></span></label></div>
         <div class="row"><div class="row-text"><p class="row-label" data-i18n="about.title">About</p><p class="row-desc" id="about-desc"></p></div><div class="tool-ctl"><button type="button" class="btn glass" id="build-log" data-act="build-log" hidden><i class="ph ph-scroll"></i><span data-i18n="about.buildLog">Build log</span></button><button type="button" class="btn glass" data-act="source"><i class="ph ph-github-logo"></i><span data-i18n="about.source">Source code</span></button></div></div>
-        <div class="row" id="dev-join" hidden><div class="row-text"><p class="row-label">Tiflisi DEV</p><p class="row-desc" data-i18n="dev.desc">Test server.</p></div><button type="button" class="btn glass" data-act="join-dev"><i class="ph ph-play"></i><span data-i18n="join.default">Join server</span></button></div>
       </div>
     </section>
   </main>
 
   <!-- Short confirmations ("Done.", "Freed 7.5 GB.") from any page. -->
   <p id="tools-status" class="toast" role="status"></p>
-
-  <div class="lightbox-overlay" id="lightbox" style="display:none">
-    <button class="lightbox-close" aria-label="Close" data-act="lightbox-close"><i class="ph ph-x"></i></button>
-    <button class="lightbox-arrow lightbox-prev" aria-label="Previous" data-act="lightbox-nav" data-arg="-1"><i class="ph ph-caret-left"></i></button>
-    <img id="lightbox-img" src="" alt="">
-    <button class="lightbox-arrow lightbox-next" aria-label="Next" data-act="lightbox-nav" data-arg="1"><i class="ph ph-caret-right"></i></button>
-    <div class="lightbox-info" id="lightbox-info"></div>
-  </div>
 
   <script src="app.js"></script>
 </body>

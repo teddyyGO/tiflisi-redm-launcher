@@ -137,44 +137,11 @@ check(EXPORTS.Mod(2) == nil, 'no launcher, no mod')
 PLAYERS[4] = nil
 print('launcher_check ok')
 
--- set up the world for launcher_reward_vorp
-RESOURCES.launcher_check = {
-  UsedLauncher = function(_, s) return EXPORTS.UsedLauncher(s) end,
-  ClaimOnce = function(_, s, k) return EXPORTS.ClaimOnce(s, k) end,
-}
-MONEY, NOTES, CHARS = {}, {}, { [1] = true, [2] = true }
-RESOURCES.vorp_core = { GetCore = function() return {
-  getUser = function(s) return { getUsedCharacter = CHARS[s] and { addCurrency = function(cur, n) MONEY[s] = (MONEY[s] or 0) + (cur == 0 and n or 0) end } or nil } end,
-  NotifyRightTip = function(s, text) NOTES[#NOTES + 1] = text end,
-} end }
 `
-
-const rewardTests = `
-local paid = function(s) return MONEY[s] or 0 end
-CHARS[1] = nil
-EVENTS['vorp:SelectedCharacter'](1)
-check(paid(1) == 0 and EXPORTS.ClaimOnce ~= nil, 'no character loaded: nothing paid')
-CHARS[1] = true
-EVENTS['vorp:SelectedCharacter'](1)
-check(paid(1) == 10, 'launcher player paid the default $10 (claim was not burned while no character was loaded)')
-check(NOTES[1]:find('+$10', 1, true), 'player told about the bonus')
-EVENTS['vorp:SelectedCharacter'](1)
-check(paid(1) == 10, 'paid only once')
-EVENTS['vorp:SelectedCharacter'](2)
-check(paid(2) == 0, 'player without the launcher gets nothing')
-CONVARS.launcher_reward_money = '0'
-PLAYERS[3] = { name = 'Ana', endpoint = '9.9.9.9:2', ids = { 'license:ccc' } }
-request('POST', '/hello', '{"id":"q","version":"1.0.3"}', nil, '9.9.9.9:4001')
-source = 3 EVENTS.playerJoining() CHARS[3] = true
-EVENTS['vorp:SelectedCharacter'](3)
-check(paid(3) == 0, 'amount 0 turns the reward off')
-print('launcher_reward_vorp ok')
-`
-const reward = fs.readFileSync(path.join(__dirname, "../server-resource/launcher_reward_vorp/server.lua"), "utf8")
 
 const L = lauxlib.luaL_newstate()
 lualib.luaL_openlibs(L)
-for (const [name, code] of [["mocks", mocks], ["server.lua", server], ["tests", tests], ["reward server.lua", reward], ["reward tests", rewardTests]]) {
+for (const [name, code] of [["mocks", mocks], ["server.lua", server], ["tests", tests]]) {
   if (lauxlib.luaL_loadbuffer(L, to_luastring(code), null, to_luastring(name)) !== lua.LUA_OK || lua.lua_pcall(L, 0, 0, 0) !== lua.LUA_OK) {
     console.error(name + ": " + lua.lua_tojsstring(L, -1))
     process.exit(1)
