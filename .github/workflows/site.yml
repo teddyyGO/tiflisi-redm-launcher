@@ -1,10 +1,10 @@
-# Publishes site/ to GitHub Pages whenever it changes on main.
+# Publishes site/ (the Tiflisi 1898 download page) to GitHub Pages whenever it changes on the tiflisi branch.
 # One-time setup: repo Settings > Pages > Source: GitHub Actions.
 name: Site
 
 on:
   push:
-    branches: [main]
+    branches: [tiflisi]
     paths: ["site/**"]
   workflow_dispatch:
 

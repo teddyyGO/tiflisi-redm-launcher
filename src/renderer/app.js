@@ -879,7 +879,7 @@ function closeOverlays() {
 // ── Updates (GitHub Releases via electron-updater in the main process) ──
 // The new version downloads in the background; a small pill in the title bar offers a one-click restart.
 
-var SOURCE_URL = "https://github.com/teddyyGO/tiflisi-redm-launcher"
+var SOURCE_URL = "https://github.com/teddyyGO/tiflisi-redm-launcher/tree/tiflisi" // the code Tiflisi players run; main is the general version
 var appVersion = ""
 var updState = { state: "idle" }
 

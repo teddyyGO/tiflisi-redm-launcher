@@ -21,4 +21,4 @@ The launcher sends only what it needs to work:
 Your name, accounts, files and PC details are never sent.
 
 სრული პოლიტიკა / Full privacy policy:
-https://github.com/teddyyGO/tiflisi-redm-launcher/blob/main/PRIVACY.md
+https://github.com/teddyyGO/tiflisi-redm-launcher/blob/tiflisi/PRIVACY.md

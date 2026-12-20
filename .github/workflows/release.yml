@@ -1,8 +1,8 @@
-# Push a version tag together with main (git tag v1.1.0 && git push origin main v1.1.0) and this builds the Windows installer
+# Push a version tag together with the tiflisi branch (git tag v1.1.0 && git push origin tiflisi v1.1.0) and this builds the Windows installer
 # and publishes it as a GitHub release. Installed launchers see it within 30 minutes and update with one click.
 #
 # Every release reaches every player automatically, so:
-#  - only a tag on a commit that is already on main builds (a tag on a stray branch stops here);
+#  - only a tag on a commit that is already on the tiflisi branch builds (main is the general launcher, never released here);
 #  - the job runs in the "release" environment: add yourself as a required reviewer
 #    (repo Settings > Environments > release) and each release waits for your click;
 #  - actions are pinned to commit hashes (Dependabot keeps them current).
@@ -24,9 +24,9 @@ jobs:
         with:
           fetch-depth: 0 # full history, to check the tag is on main
           persist-credentials: false # no token in .git/config while npm install scripts run
-      - name: Only tags on main
+      - name: Only tags on the tiflisi branch
         shell: bash
-        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/tiflisi || { echo "::error::$GITHUB_REF_NAME is not on the tiflisi branch"; exit 1; }
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
