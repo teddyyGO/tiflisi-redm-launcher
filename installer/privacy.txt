@@ -6,8 +6,9 @@
 - Gold წევრები: ყოველ წუთში მთავარ გვერდზე ნაჩვენები სია სერვერის მფლობელის პანელიდან.
 - შესვლისას: სერვერს ეგზავნება ლაუნჩერის ვერსია და ის, თუ რომელი ვიზუალური მოდია RedM-ში (თუ არის).
 - ანონიმური სტატისტიკა: სანამ ლაუნჩერი ღიაა, ყოველ წუთში Tiflisi 1898 სერვერს ეგზავნება ლაუნჩერის ვერსია, მისი ენა, ჩართულია თუ არა თამაში და შემთხვევითი ინსტალაციის ნომერი. გამორთვა ნებისმიერ დროს: პარამეტრები > „ანონიმური სტატისტიკის გაზიარება“.
+- კრაშის ანგარიში: მხოლოდ თქვენი თანხმობით. Tiflisi 1898-ის ადმინისტრაციას ეგზავნება ანგარიში კომპიუტერის მონაცემებით, RedM-ის ლოგი და კრაშის ფაილი, რომელიც შეიძლება შეიცავდეს პირად მონაცემებს.
 
-თქვენი სახელი, ანგარიშები, ფაილები და კომპიუტერის მონაცემები არასოდეს იგზავნება.
+სხვა შემთხვევაში თქვენი სახელი, ანგარიშები, ფაილები და კომპიუტერის მონაცემები არასოდეს იგზავნება.
 
 ----------------------------------------
 
@@ -17,8 +18,9 @@ The launcher sends only what it needs to work:
 - Gold Members: once a minute, the list shown on Home, from the server owner's panel.
 - When you press Join: that server gets the launcher version and which visual mod, if any, is in RedM.
 - Anonymous stats: while the launcher is open, once a minute the Tiflisi 1898 server gets the launcher version, its language, whether the game is running and a random install number. Turn it off any time: Settings > "Share anonymous launcher stats".
+- Crash reports: only if you agree. Tiflisi 1898's staff get a report with your PC's details, RedM's log and its crash file, which can hold private details.
 
-Your name, accounts, files and PC details are never sent.
+Otherwise your name, accounts, files and PC details are never sent.
 
 სრული პოლიტიკა / Full privacy policy:
 https://github.com/teddyyGO/tiflisi-redm-launcher/blob/tiflisi/PRIVACY.md

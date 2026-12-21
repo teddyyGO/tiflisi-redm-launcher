@@ -24,7 +24,7 @@ Shown with the [Tiflisi 1898](https://cfx.re/join/dg346jd) branding. Every name,
 - **Name in game**: set your RedM player name right in the launcher (welcome card or Settings). It's written into RedM's own settings, so there's no need to open RedM first.
 - **Ready to play**: one line under Join says "Ready to play" or how many things need fixing (RedM installed, game found, join links working, right game version, free disk space). Every problem has a Fix button. It also gives hints that don't count as problems: an overlay or audio app that hooks into games is running (RivaTuner, Nahimic), or story-mode mod files sit in the RDR2 folder (ScriptHookRDR2, ReShade, `.asi` loaders), with a button that opens that folder.
 - **Fix my game**: one button that closes RedM, clears the server and RedM caches and applies the recommended settings, with a plain list of what it did.
-- **Crash helper**: when RedM crashes, the launcher reads RedM's log, explains the likely cause in plain words and offers "Copy report for staff".
+- **Crash helper**: when RedM crashes, the launcher reads RedM's log, explains the likely cause in plain words and offers "Copy report for staff". It can also send the crash to your staff, if you set that up and the player agrees.
 - **Alerts and auto-join**: a Windows notification when the server is back online; on a full server, Join waits and joins as soon as a slot opens.
 - **Tools tab** (fixes for the usual player problems):
   - Switch the client branch (production / beta / canary / your own presets / custom). It edits `CitizenFX.ini` and keeps a `.bak` copy.
@@ -61,6 +61,7 @@ Out of the box this is the [Tiflisi 1898](https://cfx.re/join/dg346jd) launcher:
 | `defaultLanguage` | e.g. `en`, `ka`, `de` |
 | `discordClientId` | Discord application id for Rich Presence |
 | `usageStats` | `false` turns the anonymous usage heartbeat off for everyone |
+| `crashUploadUrl` | Where crash reports go, e.g. `https://crashes.example.com/upload` (see [Crash reports](#crash-reports)). Empty: the feature is off and hidden. HTTPS only. |
 | `sourceUrl` | Link behind "Source code" in Settings (defaults to this repository) |
 
 `brand.backgrounds` is a list of images (`../../assets/...` paths or https URLs) that rotate behind Home. Leave it empty and the launcher uses your panel's gallery, then your server's Cfx banner. `brand.logo` and `brand.welcomeMessage` fall back to the icon and description you set on Cfx.
@@ -125,6 +126,21 @@ git push --tags
 The `Release` GitHub Action builds the installer, uploads it to a draft release, and publishes the release once every file is uploaded. If a player reports update trouble, ask for `%APPDATA%\open-redm-launcher\updater.log`. Point `build.publish` in `package.json` at your own repository if you fork this.
 
 Unsigned builds show Windows SmartScreen's "unknown publisher" warning on first install. Add a code-signing certificate as the `CSC_LINK` and `CSC_KEY_PASSWORD` repository secrets to remove it.
+
+## Crash reports
+
+With `crashUploadUrl` set, the crash window gets a "Send to staff" button. It uploads one zip with the crash report, the last 2 MB of RedM's log and that session's crash dumps (typically 2 to 5 MB), and gives the player a number to pass to staff. Players can tick "Send crashes automatically from now on"; it is off until they do, because a dump is a copy of the game's memory and can hold private details.
+
+The receiver is `crash-server/server.js`, one file with no dependencies (Node 22 or newer). Run it anywhere that gives it HTTPS and a disk that survives restarts:
+
+```
+STAFF_PASSWORD=a-long-unique-password DATA_DIR=/data node crash-server/server.js
+```
+
+- Players upload to `https://<your address>/upload`. Staff open `https://<your address>/` with user `staff` and that password.
+- Uploading needs no key, since a key inside an open-source launcher isn't secret. Limits protect the receiver: 25 MB per report, 6 per hour per IP, 2 GB in total. Reports are deleted after 14 days. The top of the file lists the settings.
+- Behind a proxy, set `IP_HEADER` to the header your proxy overwrites with the visitor's IP (often `x-real-ip`). Without it all players share one limit.
+- Don't use a Discord webhook instead. Its address would be readable in the launcher, and anyone could post to your channel or delete the webhook.
 
 ## Live usage dashboard
 

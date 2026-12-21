@@ -40,6 +40,7 @@ contextBridge.exposeInMainWorld("launcher", {
   copyText: call("copy-text"),
   focusWindow: call("focus-window"),
   onGameCrashed: (cb) => ipcRenderer.on("game-crashed", (_, c) => cb(c)),
+  sendCrash: call("send-crash"),
   openFolder: call("open-folder"),
   buildInfo: call("build-info"),
   setPowerBoost: call("set-power-boost"),

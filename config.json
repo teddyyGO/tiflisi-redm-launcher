@@ -3,6 +3,7 @@
   "slug": "",
   "defaultLanguage": "ka",
   "discordClientId": "",
+  "crashUploadUrl": "https://crash.tiflisi.cloud/upload",
   "brand": {
     "name": "Tiflisi 1898",
     "logo": "../../assets/icon.png",

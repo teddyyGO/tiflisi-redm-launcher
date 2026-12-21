@@ -1,0 +1,7 @@
+{
+  "name": "redm-crash-receiver",
+  "private": true,
+  "description": "Receives crash reports from the launcher and shows them to staff",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22" }
+}
