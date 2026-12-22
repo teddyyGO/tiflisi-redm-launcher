@@ -9,6 +9,7 @@ const cleanup = require("./cleanup")
 const graphics = require("./graphics")
 const updater = require("./updater")
 const crash = require("./crash")
+const crashUpload = require("./crash-upload")
 const shortcuts = require("./shortcuts")
 const nickname = require("./nickname")
 const mods = require("./mods")
@@ -36,6 +37,7 @@ try {
 } catch (e) {
   if (e.code !== "ENOENT") console.error("config.local.json:", e.message)
 }
+config.crashUploadUrl = crashUpload.validUrl(config.crashUploadUrl) // "" (off) unless it's a safe address
 
 // Random per-install id: lets the server-side `launcher_check` resource tell launcher joins apart.
 const idFile = path.join(app.getPath("userData"), "launcher-id")
@@ -515,6 +517,7 @@ function gameRunning() {
 
 let gameWasRunning = null // null: not checked yet, so the first check counts as a change
 const reported = new Set()
+let lastCrash = null // what "Send to staff" sends: { log, since, sent }
 function checkCrash() {
   const logs = path.join(redmDir, "logs")
   let newest = null
@@ -533,12 +536,30 @@ function checkCrash() {
   const key = newest.f + ":" + c.at
   if (reported.has(key)) return
   reported.add(key)
+  let since = newest.t - 5 * 60 * 1000
+  try { since = fs.statSync(newest.f).birthtimeMs } catch (e) {}
+  lastCrash = { log: newest.f, since, sent: null }
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.webContents.send("game-crashed", { message: c.message, cause: c.cause, context: c.context, log: path.basename(newest.f) })
     mainWindow.show()
     mainWindow.flashFrame(true)
   }
 }
+// The page calls this after the player pressed Send, or when they turned automatic sending on. It only
+// supplies the report text: which files go, and where, is decided here.
+ipcMain.handle("send-crash", (_, report) => {
+  const c = lastCrash
+  if (!c || !config.crashUploadUrl) return { success: false, error: "failed" }
+  // One upload per crash: a second click gets the first one's answer. A failed one can be tried again.
+  c.sent = c.sent || (async () => {
+    try {
+      const zip = await crashUpload.pack(c, path.join(redmDir, "crashes"), String(report || "").slice(0, 20000))
+      return await crashUpload.send(config.crashUploadUrl, zip, app.getVersion())
+    } catch (e) { return { success: false, error: "failed" } }
+  })().then((r) => { if (!r.success) c.sent = null; return r })
+  return c.sent
+})
+
 setInterval(async () => {
   const running = await gameRunning()
   if (gameWasRunning && !running) setTimeout(checkCrash, 3000) // give the dump server a moment to write

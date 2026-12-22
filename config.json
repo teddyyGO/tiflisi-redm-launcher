@@ -1,6 +1,7 @@
 {
   "defaultLanguage": "en",
   "discordClientId": "",
+  "crashUploadUrl": "",
   "brand": {
     "name": "My RedM Server",
     "logo": "",

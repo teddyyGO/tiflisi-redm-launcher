@@ -12,16 +12,22 @@ Open RedM Launcher is a free, open-source launcher for RedM. This page lists eve
 | At start, every 10 minutes and when the window comes back | GitHub (`github.com`) | A check for a new version, and the download if there is one |
 | You press Join | The server you join, if it runs the `launcher_check` resource | The launcher version, and which visual mod is in RedM's data folders: none, one the server allows, or unknown files (no file names, no file contents). Server staff use it to see who joined with the launcher, for example for a one-time reward, and to tell allowed visual mods from cheat packs |
 | Every minute while the launcher is open, if "Share anonymous launcher stats" is on | The featured server | A random install number, the launcher version, its language, and whether RedM is running |
+| RedM crashed and you press "Send to staff", or you turned on "Send crash reports automatically". Only in launchers whose server owner set up crash reports | The crash report address the server's owner chose, over HTTPS | One zip: the crash report (launcher and RedM version, your PC's processor, memory, graphics cards and Windows build, the crash message), the end of RedM's log, and RedM's crash files from that session |
 
 The random install number is made on your PC the first time the launcher starts. It is not linked to your name or to any account. Delete the `launcher-id` file in the launcher's data folder and you get a new one.
 
 Like any website, each of these services sees your IP address.
 
-The launcher never sends your name, your in-game name, your Rockstar, Cfx.re or Discord account, your files, or details about your PC.
+Apart from a crash report you agreed to send, the launcher never sends your name, your in-game name, your Rockstar, Cfx.re or Discord account, your files, or details about your PC.
+
+### What is in a crash report
+
+RedM's crash file (`.dmp`) is a copy of part of the game's memory. It can hold private details, such as your Windows user name, IP addresses or sign-in data, and the launcher can't remove them from it. From the report and the log, the launcher removes Windows user names in folder paths, IP addresses, account ids and anything that looks like a password or token, as far as it can recognise them. The server's staff can open the report. With the receiver from this repository, reports are deleted after 14 days unless the owner chose another period.
 
 ## Turning it off
 
 - **Anonymous stats:** Settings → "Share anonymous launcher stats". When it's off, nothing is sent every minute. The installer shows this policy before installing.
+- **Crash reports:** off until you agree. Settings → "Send crash reports automatically" turns automatic sending off again.
 - **Whole launcher:** server owners who build their own launcher can turn the stats off for everyone with `"usageStats": false` in `config.json`.
 - The Join message and the update check are part of joining and updating. If you start RedM yourself instead of using the launcher, neither is sent.
 
@@ -39,7 +45,7 @@ The services above have their own privacy policies: Cfx.re (part of Rockstar Gam
 
 Open an issue: <https://github.com/teddyyGO/tiflisi-redm-launcher/issues>
 
-Last changed: 10 December 2026.
+Last changed: 21 December 2026.
 
 ---
 
@@ -55,16 +61,18 @@ Open RedM Launcher უფასო, ღია კოდის ლაუნჩე
 - **განახლებები:** GitHub-ზე (`github.com`) ახალი ვერსიის შემოწმება და ჩამოტვირთვა.
 - **შესვლისას:** სერვერს, რომელზეც შედიხართ (თუ მასზე `launcher_check` მუშაობს), ეგზავნება ლაუნჩერის ვერსია და ის, თუ რა ვიზუალური მოდია RedM-ის მონაცემთა საქაღალდეებში: არცერთი, სერვერის მიერ დაშვებული თუ უცნობი ფაილები (ფაილების სახელები და შიგთავსი არ იგზავნება). სერვერის ადმინისტრაცია ხედავს, ვინ შევიდა ლაუნჩერით, მაგალითად ერთჯერადი ბონუსისთვის.
 - **ანონიმური სტატისტიკა** (თუ ჩართულია): სანამ ლაუნჩერი ღიაა, ყოველ წუთში რჩეულ სერვერს ეგზავნება შემთხვევითი ინსტალაციის ნომერი, ლაუნჩერის ვერსია, მისი ენა და ჩართულია თუ არა RedM.
+- **კრაშის ანგარიში** (მხოლოდ თქვენი თანხმობით და თუ სერვერის მფლობელმა ეს ფუნქცია ჩართო): როცა RedM გაითიშება და დააჭერთ „ადმინისტრაციისთვის გაგზავნა“, ან ჩართული გაქვთ ავტომატური გაგზავნა, სერვერის მფლობელის მისამართზე HTTPS-ით იგზავნება ანგარიში (ვერსიები, პროცესორი, მეხსიერება, ვიდეობარათები, Windows-ის ვერსია, კრაშის ტექსტი), RedM-ის ლოგის ბოლო ნაწილი და კრაშის ფაილები. კრაშის ფაილი თამაშის მეხსიერების ასლია და შეიძლება შეიცავდეს პირად მონაცემებს, მაგალითად Windows-ის მომხმარებლის სახელს, IP მისამართებს ან ავტორიზაციის მონაცემებს. ლაუნჩერი მათ იქიდან ვერ შლის. ანგარიშს სერვერის ადმინისტრაცია ხედავს.
 
 შემთხვევითი ინსტალაციის ნომერი თქვენს კომპიუტერზე იქმნება ლაუნჩერის პირველი გაშვებისას. ის არ არის დაკავშირებული თქვენს სახელთან ან რომელიმე ანგარიშთან.
 
 როგორც ნებისმიერი ვებსაიტი, თითოეული ეს სერვისი ხედავს თქვენს IP მისამართს.
 
-ლაუნჩერი არასოდეს აგზავნის თქვენს სახელს, თამაშის სახელს, Rockstar-ის, Cfx.re-ის ან Discord-ის ანგარიშს, თქვენს ფაილებს ან კომპიუტერის მონაცემებს.
+თქვენი თანხმობით გაგზავნილი კრაშის ანგარიშის გარდა, ლაუნჩერი არასოდეს აგზავნის თქვენს სახელს, თამაშის სახელს, Rockstar-ის, Cfx.re-ის ან Discord-ის ანგარიშს, თქვენს ფაილებს ან კომპიუტერის მონაცემებს.
 
 ## როგორ გამოვრთოთ
 
 - **ანონიმური სტატისტიკა:** პარამეტრები → „ანონიმური სტატისტიკის გაზიარება“. გამორთვის შემდეგ ყოველწუთიერად აღარაფერი იგზავნება. ინსტალერი ამ პოლიტიკას ინსტალაციამდე აჩვენებს.
+- **კრაშის ანგარიშები:** გამორთულია, სანამ არ დათანხმდებით. ავტომატური გაგზავნა ისევ ითიშება აქ: პარამეტრები → „კრაშის ანგარიშების ავტომატური გაგზავნა“.
 - შესვლის შეტყობინება და განახლების შემოწმება შესვლისა და განახლების ნაწილია. თუ RedM-ს თავად გაუშვებთ, არცერთი არ იგზავნება.
 
 ## რა რჩება თქვენს კომპიუტერზე

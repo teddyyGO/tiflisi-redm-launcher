@@ -98,6 +98,11 @@ Object.assign(i18nTranslations.en, {
   "gfx.noSettings": "No graphics settings to reset. RedM creates them on its next start.", "gfx.fsoNone": "Install RedM to use this.",
   "welcome.todo": "Still to do: see the list under Join.",
   "name.none": "Pick the name other players will see.", "name.failed": "Couldn't save the name. Check that redm.cfg isn't read-only.",
+  "crash.send": "Send to staff", "crash.sending": "Sending…", "crash.sent": "Sent. Give staff this number: {id}", "crash.copyId": "Copy number", "crash.idCopied": "Number copied.",
+  "crash.sendDesc": "Sends {server}'s staff this report, RedM's log and its crash file. The crash file is a copy of the game's memory, so it can hold private details such as your Windows user name or sign-in data.",
+  "crash.always": "Send crashes automatically from now on",
+  "crash.sendFailed": "Couldn't send it. Check your internet and try again, or copy the report instead.", "crash.sendBusy": "Too many reports right now. Try again later, or copy the report instead.",
+  "crash.autoTitle": "Send crash reports automatically", "crash.autoDesc": "When RedM crashes, {server}'s staff get the report, RedM's log and its crash file. The crash file is a copy of the game's memory and can hold private details.",
   "crash.openLogs": "Open logs", "crash.resetGfx": "Reset graphics settings",
   "risk.safe": "Safe",
   "risk.safeTip": "Only clears files the game rebuilds by itself, or makes a change you can undo in Tools.",
@@ -254,6 +259,11 @@ Object.assign(i18nTranslations.ka, {
   "gfx.noSettings": "გრაფიკის პარამეტრები არ არის. RedM მათ შემდეგ გაშვებაზე შექმნის.", "gfx.fsoNone": "ამისთვის ჯერ დააყენეთ RedM.",
   "welcome.todo": "დარჩენილი საქმეები: იხილეთ სია შესვლის ღილაკის ქვემოთ.",
   "name.none": "აირჩიეთ სახელი, რომელსაც სხვა მოთამაშეები დაინახავენ.", "name.failed": "სახელი ვერ შეინახა. შეამოწმეთ, რომ redm.cfg მხოლოდ წასაკითხი არ არის.",
+  "crash.send": "ადმინისტრაციისთვის გაგზავნა", "crash.sending": "იგზავნება…", "crash.sent": "გაიგზავნა. მიეცით ადმინისტრაციას ეს ნომერი: {id}", "crash.copyId": "ნომრის კოპირება", "crash.idCopied": "ნომერი დაკოპირდა.",
+  "crash.sendDesc": "{server}-ის ადმინისტრაციას ეგზავნება ეს ანგარიში, RedM-ის ლოგი და კრაშის ფაილი. კრაშის ფაილი თამაშის მეხსიერების ასლია, ამიტომ შეიძლება შეიცავდეს პირად მონაცემებს, მაგალითად Windows-ის მომხმარებლის სახელს ან ავტორიზაციის მონაცემებს.",
+  "crash.always": "შემდეგში კრაშები ავტომატურად გაიგზავნოს",
+  "crash.sendFailed": "ვერ გაიგზავნა. შეამოწმეთ ინტერნეტი და სცადეთ ისევ, ან დააკოპირეთ ანგარიში.", "crash.sendBusy": "ახლა ძალიან ბევრი ანგარიშია. სცადეთ მოგვიანებით, ან დააკოპირეთ ანგარიში.",
+  "crash.autoTitle": "კრაშის ანგარიშების ავტომატური გაგზავნა", "crash.autoDesc": "როცა RedM გაითიშება, {server}-ის ადმინისტრაცია მიიღებს ანგარიშს, RedM-ის ლოგს და კრაშის ფაილს. კრაშის ფაილი თამაშის მეხსიერების ასლია და შეიძლება შეიცავდეს პირად მონაცემებს.",
   "crash.openLogs": "ლოგების გახსნა", "crash.resetGfx": "გრაფიკის პარამეტრების განულება",
   // The devlog is not "განახლებები": that word is the launcher's own updates.
   "nav.changelog": "ცვლილებები", "section.changelog": "ცვლილებები",
@@ -381,6 +391,7 @@ function setLanguage(lang) {
   renderUpdate()
   renderAbout()
   syncUsage()
+  syncAutoCrash()
   renderReady()
   refreshJoinButton()
   renderWelcome()
@@ -456,6 +467,7 @@ async function fetchServerStatus() {
   featuredEndpoint = (data && data.endpoint) || null
   featuredLive = data
   syncUsage()
+  syncAutoCrash()
   onFeaturedStatus(data)
   renderStats(data)
   // Fill gaps in the branding from what the server publishes on Cfx.
@@ -907,7 +919,17 @@ function syncUsage() {
   window.launcher.setUsage({ enabled: on, endpoint: featuredEndpoint, lang: currentLang })
 }
 
+// Crash reports to staff: only when the owner set "crashUploadUrl", and off until the player says yes.
+function autoCrash() { return !!config.crashUploadUrl && localStorage.getItem("autoCrash") === "true" }
+function setAutoCrash(on) { localStorage.setItem("autoCrash", String(on)); syncAutoCrash() }
+function syncAutoCrash() {
+  document.getElementById("row-crash").hidden = !config.crashUploadUrl
+  document.getElementById("toggle-crash").checked = autoCrash()
+  document.getElementById("crash-desc").textContent = t("crash.autoDesc").replace("{server}", brand.name)
+}
+
 function initSettings() {
+  document.getElementById("toggle-crash").addEventListener("change", function () { setAutoCrash(this.checked) })
   var openGameBtn = document.getElementById("open-game-btn")
   if (openGameBtn) {
     openGameBtn.addEventListener("click", function () { openGame() })
@@ -1611,12 +1633,33 @@ function showCrash(c) {
   o.innerHTML = '<div class="error-dialog wide" role="alertdialog" aria-modal="true"><h3 class="error-title">' + esc(t("crash.title")) + '</h3>' +
     '<p class="error-msg">' + esc(t("crash.cause." + c.cause)) + '</p>' +
     '<div class="crash-msg">' + esc(c.message) + '</div>' +
+    (config.crashUploadUrl ? '<div class="crash-send"><p data-role="send-text" role="status">' + esc(t("crash.sendDesc").replace("{server}", brand.name)) + '</p>' +
+      '<div class="crash-send-row"><label><input type="checkbox" id="crash-always"' + (autoCrash() ? " checked" : "") + '> ' + esc(t("crash.always")) + '</label>' +
+      '<button class="error-btn" data-act="crash-send">' + esc(t("crash.send")) + '</button></div></div>' : "") +
     '<div class="error-actions"><button class="error-btn secondary" data-act="dialog-close">' + esc(t("dialog.ok")) + '</button>' +
     '<button class="error-btn secondary" data-act="crash-logs"><i class="ph ph-folder-open"></i> ' + esc(t("crash.openLogs")) + '</button>' +
     '<button class="error-btn secondary" data-act="crash-copy"><i class="ph ph-copy"></i> ' + esc(t("crash.copy")) + '</button>' +
     fix + '</div></div>'
   showOverlay(o, '[data-act="dialog-close"]')
   notify(t("crash.title"), t("crash.cause." + c.cause))
+  var always = document.getElementById("crash-always")
+  if (always) always.addEventListener("change", function () { setAutoCrash(this.checked) })
+  if (autoCrash()) sendCrash()
+}
+
+async function sendCrash() {
+  var c = lastCrash
+  var btn = document.querySelector('[data-act="crash-send"]')
+  if (btn) { btn.disabled = true; btn.textContent = t("crash.sending") }
+  if (!pcData) await window.launcher.pcInfo().then(function (p) { pcData = p }).catch(function () {})
+  var r = await window.launcher.sendCrash(crashReport()).catch(function () { return { success: false } })
+  if (r.success) c.id = r.id
+  var text = r.success ? t("crash.sent").replace("{id}", r.id) : t(r.error === "busy" ? "crash.sendBusy" : "crash.sendFailed")
+  if (!btn || !btn.isConnected) { say(text); return } // the dialog was closed meanwhile
+  btn.closest(".crash-send").querySelector('[data-role="send-text"]').textContent = text
+  btn.disabled = false
+  btn.textContent = t(r.success ? "crash.copyId" : "crash.send")
+  if (r.success) btn.dataset.act = "crash-copy-id"
 }
 
 function crashReport() {
@@ -1627,6 +1670,7 @@ function crashReport() {
     "RedM version (branch): " + (ready ? ready.channel : "?"),
   ].concat(pcReport(), [
     "Log file: " + (c.log || "?"),
+  ], c.id ? ["Crash report number: " + c.id] : [], [
     "",
     "Crash message:",
     c.message || "",
@@ -1819,6 +1863,8 @@ document.addEventListener("click", function (e) {
     case "fix-game": closeOverlays(); toggleReady(false); fixMyGame(); break
     case "fix-join": closeOverlay(el); switchNav("home"); joinServer(); break // Home shows "Connecting…"
     case "crash-copy": window.launcher.copyText(crashReport()).then(function () { say(t("crash.copied")) }); break
+    case "crash-send": sendCrash(); break
+    case "crash-copy-id": window.launcher.copyText(lastCrash.id).then(function () { say(t("crash.idCopied")) }); break
     case "crash-logs": window.launcher.openFolder("logs"); break
     case "crash-reset-gfx": closeOverlay(el); window.launcher.resetGraphics().then(function (r) { r.success ? say(t("tools.done")) : toolFail(r) }); break
     case "source": window.launcher.openExternal(SOURCE_URL); break
